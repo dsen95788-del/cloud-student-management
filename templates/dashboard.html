@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+    <div>
+        <div class="neon-line"></div>
+        <h2 class="fw-bold">Dashboard</h2>
+        <p class="text-muted mb-0">A brighter snapshot of your student ecosystem.</p>
+    </div>
+    <a href="{{ url_for('analytics') }}" class="btn btn-outline-primary">View Analytics</a>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">👥 Total Students</h6>
+                <h3 class="fw-bold stat-value">{{ total_students }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">📊 Average Attendance</h6>
+                <h3 class="fw-bold stat-value">{{ average_attendance }}%</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <h6 class="text-muted">🎯 Average Grade</h6>
+                <h3 class="fw-bold stat-value">{{ average_grade }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if analytics %}
+<div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Analytics Overview</h5>
+        <p class="text-muted">Attendance and grade trends across the active student list.</p>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <div class="insight-box p-3 rounded">
+                    <h6>Attendance Average</h6>
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-success" style="width: {{ average_attendance }}%"></div>
+                    </div>
+                    <small class="text-muted">{{ average_attendance }}% across enrolled students</small>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="insight-box p-3 rounded">
+                    <h6>Grade Average</h6>
+                    <div class="progress mt-2">
+                        <div class="progress-bar bg-primary" style="width: {{ average_grade }}%"></div>
+                    </div>
+                    <small class="text-muted">{{ average_grade }} average score</small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <h5 class="card-title">Recent Students</h5>
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Attendance</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.course }}</td>
+                        <td><span class="value-chip">{{ student.attendance }}%</span></td>
+                        <td><span class="value-chip accent">{{ student.grade }}</span></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

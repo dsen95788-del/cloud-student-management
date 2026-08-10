@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center py-2">
+    <div class="col-lg-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-body p-4">
+                <div class="neon-line"></div>
+                <h3 class="mb-4">Add Student</h3>
+                <p class="text-muted">Capture student essentials with a cleaner, more readable intake experience.</p>
+                <form method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" name="name" class="form-control" placeholder="Ava Johnson" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" placeholder="ava@example.com" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Course</label>
+                            <input type="text" name="course" class="form-control" placeholder="Computer Science" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Grade Level</label>
+                            <input type="text" name="grade_level" class="form-control" placeholder="Grade 10" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Attendance (%)</label>
+                            <input type="number" name="attendance" class="form-control" min="0" max="100" value="85">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Grade</label>
+                            <input type="number" name="grade" class="form-control" step="0.1" value="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success mt-4">Save Student</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

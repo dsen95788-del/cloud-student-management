@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center py-3">
+    <div class="col-xl-8 col-lg-10">
+        <div class="card shadow-sm border-0 edit-card">
+            <div class="card-body p-4">
+                <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+                    <div>
+                        <div class="neon-line"></div>
+                        <h3 class="fw-bold mb-1">Edit Student</h3>
+                        <p class="text-muted mb-0">Update name, course, attendance, and grade with instant validation cues.</p>
+                    </div>
+                    <div class="status-chip">Student ID: <span class="text-accent">{{ student.student_id }}</span></div>
+                </div>
+
+                <form method="post" id="edit-student-form" novalidate>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label form-label-with-icon"><span class="label-icon">👤</span>Full Name</label>
+                            <input type="text" name="name" class="form-control" value="{{ student.name }}" required minlength="3" placeholder="Enter full student name">
+                            <div class="field-note">Required. Minimum 3 characters.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label form-label-with-icon"><span class="label-icon">🎓</span>Course</label>
+                            <input type="text" name="course" class="form-control" value="{{ student.course }}" required placeholder="e.g. Data Science">
+                            <div class="field-note">Required. Example: Data Science, Physics, Design.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label form-label-with-icon"><span class="label-icon">📈</span>Attendance (%)</label>
+                            <input type="number" name="attendance" class="form-control" min="0" max="100" value="{{ student.attendance }}" required>
+                            <div class="field-note">Enter a percent value between 0 and 100.</div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label form-label-with-icon"><span class="label-icon">🏅</span>Grade</label>
+                            <input type="number" name="grade" class="form-control" step="0.1" value="{{ student.grade }}" required>
+                            <div class="field-note">Enter numeric grade score, e.g. 8.5.</div>
+                        </div>
+                    </div>
+                    <div class="mt-4 d-flex flex-column flex-md-row gap-3">
+                        <button type="submit" class="btn btn-primary btn-lg">Update Student</button>
+                        <div class="validation-message" id="form-validation-message"></div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const form = document.getElementById('edit-student-form');
+const validationMessage = document.getElementById('form-validation-message');
+const fields = ['name','course','attendance','grade'];
+function updateValidationStatus(input) {
+    const formGroup = input.closest('.col-md-6');
+    if (!formGroup) return;
+    if (input.checkValidity()) {
+        formGroup.classList.remove('input-invalid');
+        formGroup.classList.add('input-valid');
+    } else {
+        formGroup.classList.remove('input-valid');
+        formGroup.classList.add('input-invalid');
+    }
+}
+fields.forEach(name => {
+    const input = form.querySelector(`[name="${name}"]`);
+    if (!input) return;
+    input.addEventListener('input', () => {
+        updateValidationStatus(input);
+        validationMessage.textContent = '';
+    });
+});
+form.addEventListener('submit', event => {
+    if (!form.checkValidity()) {
+        event.preventDefault();
+        validationMessage.textContent = 'Please correct highlighted fields before saving.';
+        validationMessage.classList.add('glow-text');
+        fields.forEach(name => {
+            const input = form.querySelector(`[name="${name}"]`);
+            if (input) updateValidationStatus(input);
+        });
+    }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row align-items-center min-vh-75 py-5">
+    <div class="col-lg-7">
+        <div class="neon-line"></div>
+        <h1 class="display-4 fw-bold hero-title">⚡ Cloud Student Hub</h1>
+        <p class="lead text-muted mb-4">A sleek, futuristic command center for managing student records, attendance, grades, and insights with confidence.</p>
+        <div class="hero-actions mt-4">
+            <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2">Admin Login</a>
+            <a href="{{ url_for('students') }}" class="btn btn-outline-primary btn-lg">Explore Students</a>
+        </div>
+    </div>
+    <div class="col-lg-5">
+        <div class="card hero-card shadow-sm border-0">
+            <div class="card-body p-4">
+                <h5 class="card-title">◉ Operational Focus</h5>
+                <p class="text-muted mb-3">Built for fast onboarding, clear tracking, and polished admin workflows.</p>
+                <div class="d-grid gap-2">
+                    <div class="feature-pill">🔐 Secure admin access</div>
+                    <div class="feature-pill">📋 Live student roster</div>
+                    <div class="feature-pill">📈 Attendance and grade controls</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

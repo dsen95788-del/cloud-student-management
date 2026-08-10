@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <div>
+        <div class="neon-line"></div>
+        <h2 class="fw-bold">Student Roster</h2>
+        <p class="text-muted mb-0">Track performance, attendance, and updates in one luminous view.</p>
+    </div>
+    <a href="{{ url_for('add_student') }}" class="btn btn-success">Add Student</a>
+</div>
+
+<div class="card shadow-sm border-0">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Course</th>
+                        <th>Attendance</th>
+                        <th>Grade</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for student in students %}
+                    <tr>
+                        <td>{{ student.name }}</td>
+                        <td>{{ student.email }}</td>
+                        <td>{{ student.course }}</td>
+                        <td>
+                            <form method="post" action="{{ url_for('update_attendance', student_id=student.student_id) }}" class="d-flex gap-2">
+                                <input type="number" name="attendance" class="form-control form-control-sm" value="{{ student.attendance }}" min="0" max="100">
+                                <button class="btn btn-sm btn-outline-primary">Save</button>
+                            </form>
+                        </td>
+                        <td>
+                            <form method="post" action="{{ url_for('update_grade', student_id=student.student_id) }}" class="d-flex gap-2">
+                                <input type="number" name="grade" class="form-control form-control-sm" step="0.1" value="{{ student.grade }}">
+                                <button class="btn btn-sm btn-outline-success">Save</button>
+                            </form>
+                        </td>
+                        <td>
+                            <a href="{{ url_for('edit_student', student_id=student.student_id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+                            <form method="post" action="{{ url_for('delete_student', student_id=student.student_id) }}" class="d-inline">
+                                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete this student?')">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
